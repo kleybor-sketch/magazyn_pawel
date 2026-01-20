@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontrola Wysyłki</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .check-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .check-item h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .check-item p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .check-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .check-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .check-btn.ok {
+            color: #10b981;
+            border-color: #10b981;
+        }
+
+        .check-btn.ok:hover,
+        .check-btn.ok.active {
+            background: #10b981;
+            color: white;
+        }
+
+        .check-btn.nok {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .check-btn.nok:hover,
+        .check-btn.nok.active {
+            background: #ef4444;
+            color: white;
+        }
+
+        .photo-upload {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border: 2px dashed #ffc107;
+        }
+
+        .photo-upload input[type="file"] {
+            display: none;
+        }
+
+        .photo-upload-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .photo-upload-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .photo-upload-btn:hover {
+            background: #ffc107;
+            color: white;
+        }
+
+        .photo-preview {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .photo-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ffc107;
+        }
+
+        .photo-remove {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            background: #ef4444;
+            color: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .photo-remove:hover {
+            background: #dc2626;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e1e8ed;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e1e8ed;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .summary {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-ok {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-nok {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .final-result {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .final-result .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .final-result h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .final-result.approved .icon {
+            color: #10b981;
+        }
+
+        .final-result.rejected .icon {
+            color: #ef4444;
+        }
+
+        .section-divider {
+            border-top: 2px solid #e1e8ed;
+            margin: 30px 0;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .photo-upload-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Generowanie raportu z zdjęciami...</p>
+            <p id="loadingProgress" style="margin-top: 10px; font-size: 14px; color: #666;"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Kontrola Wysyłki</h1>
+            <p>System weryfikacji zamówień i palet</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <!-- Krok 1: Numer zamówienia -->
+            <div class="step active" id="step1">
+                <div class="form-group">
+                    <label for="orderNumber">Numer zamówienia</label>
+                    <input type="text" id="orderNumber" placeholder="Wprowadź numer zamówienia" required>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextStep()">Dalej</button>
+                </div>
+            </div>
+
+            <!-- Krok 2: Wybór typu -->
+            <div class="step" id="step2">
+                <div class="form-group">
+                    <label>Wybierz typ przesyłki</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="shipmentType" id="package" value="package">
+                            <label for="package">📦 Paczka</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="shipmentType" id="pallet" value="pallet">
+                            <label for="pallet">🏗️ Paleta</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">Wstecz</button>
+                    <button class="btn btn-primary" onclick="selectShipmentType()">Dalej</button>
+                </div>
+            </div>
+
+            <!-- Kroki dla PACZKI i PALETY będą generowane dynamicznie -->
+            <div id="dynamicSteps"></div>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script>
+        let currentStep = 1;
+        let totalSteps = 2;
+        let shipmentType = '';
+        let checkResults = {};
+
+        const packageChecks = {
+            'Weryfikacja zamówienia': [
+                {
+                    id: 'orderVerification',
+                    title: 'Weryfikacja numeru zamówienia',
+                    description: '✓ skan: "Zamówienie zgodne"\n✗ skan: "Niezgodność – złe zamówienie"',
+                    allowPhoto: true
+                },
+                {
+                    id: 'quantityVerification',
+                    title: 'Weryfikacja ilości towaru',
+                    description: 'Porównanie PICK list vs dokument wysyłkowy',
+                    allowPhoto: true
+                },
+                {
+                    id: 'productVerification',
+                    title: 'Weryfikacja właściwego produktu',
+                    description: 'Zgodność towaru z zamówieniem',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola opakowania produktu': [
+                {
+                    id: 'unitPackaging',
+                    title: 'Stan opakowania jednostkowego',
+                    description: 'Brak uszkodzeń, dziur, wgnieceń',
+                    allowPhoto: true
+                },
+                {
+                    id: 'unitLabels',
+                    title: 'Zgodność etykiet jednostkowych',
+                    description: 'Etykieta produktu obecna i czytelna',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola pakowania zewnętrznego': [
+                {
+                    id: 'cartonSize',
+                    title: 'Właściwy rozmiar i typ kartonu',
+                    description: '',
+                    allowPhoto: true
+                },
+                {
+                    id: 'cartonCondition',
+                    title: 'Stan kartonu',
+                    description: 'Brak przetarć, dziur, wgnieceń, wilgoci',
+                    allowPhoto: true
+                },
+                {
+                    id: 'cartonSealing',
+                    title: 'Prawidłowe zamknięcie i zaklejenie',
+                    description: 'Odpowiedni rodzaj taśmy, zaklejenie zgodne z procedurą',
+                    allowPhoto: true
+                },
+                {
+                    id: 'shippingLabel',
+                    title: 'Czytelność i poprawność etykiety wysyłkowej',
+                    description: 'Czy możliwe jest zeskanowanie kodu',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola adresów i dokumentów': [
+                {
+                    id: 'addressData',
+                    title: 'Poprawność danych adresowych',
+                    description: 'Adres = adres z WZ / systemu / zamówienia',
+                    allowPhoto: true
+                },
+                {
+                    id: 'carrierData',
+                    title: 'Poprawność danych przewoźnika',
+                    description: 'Odpowiednia etykieta: UPS, DACHSER, HELLMANN, własny transport',
+                    allowPhoto: true
+                },
+                {
+                    id: 'waybill',
+                    title: 'List przewozowy / etykieta kurierska',
+                    description: 'Czy dołączono? Czy poprawna wersja?',
+                    allowPhoto: true
+                },
+                {
+                    id: 'commercialDocs',
+                    title: 'Dokumenty handlowe (jeśli wymagane)',
+                    description: '',
+                    allowPhoto: true
+                },
+                {
+                    id: 'customsDocs',
+                    title: 'Dokumenty celne (jeśli dotyczy)',
+                    description: '',
+                    allowPhoto: true
+                }
+            ],
+            'Sprawdzenie klienta specjalnego': [
+                {
+                    id: 'packagingRequirements',
+                    title: 'Wymogi pakowania klienta',
+                    description: 'Konkretny karton, kolor, taśma, etykieta',
+                    allowPhoto: true
+                },
+                {
+                    id: 'markingRequirements',
+                    title: 'Wymogi znakowania (location details)',
+                    description: '',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola czystości i bezpieczeństwa': [
+                {
+                    id: 'foreignBodies',
+                    title: 'Brak ciał obcych',
+                    description: 'Śruby, folia, luźne elementy',
+                    allowPhoto: true
+                },
+                {
+                    id: 'cleanliness',
+                    title: 'Brak zabrudzeń',
+                    description: 'Tłuszcz, wilgoć',
+                    allowPhoto: true
+                },
+                {
+                    id: 'weight',
+                    title: 'Waga zgodna z dokumentem (jeśli wymagana)',
+                    description: '',
+                    allowPhoto: true
+                }
+            ]
+        };
+
+        const palletChecks = {
+            'Weryfikacja zamówienia': [
+                {
+                    id: 'orderVerification',
+                    title: 'Weryfikacja numeru zamówienia',
+                    description: '✓ skan: "Zamówienie zgodne"\n✗ skan: "Niezgodność – złe zamówienie"',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola opakowań': [
+                {
+                    id: 'cartonCondition',
+                    title: 'Stan kartonu',
+                    description: 'Brak przetarć, dziur, wgnieceń, wilgoci',
+                    allowPhoto: true
+                },
+                {
+                    id: 'cartonSealing',
+                    title: 'Prawidłowe zamknięcie i zaklejenie',
+                    description: 'Odpowiedni rodzaj taśmy, zaklejenie zgodne z procedurą',
+                    allowPhoto: true
+                },
+                {
+                    id: 'shippingLabel',
+                    title: 'Czytelność i poprawność etykiety wysyłkowej',
+                    description: 'Czy możliwe jest zeskanowanie kodu',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola palety': [
+                {
+                    id: 'palletCondition',
+                    title: 'Stan palety',
+                    description: 'Paleta EUR/EPAL nieuszkodzona, brak pęknięć, brak wystających gwoździi',
+                    allowPhoto: true
+                },
+                {
+                    id: 'palletStability',
+                    title: 'Stabilność ułożenia',
+                    description: 'Brak zwisów poza obrys palety (bardzo ważne!)',
+                    allowPhoto: true
+                },
+                {
+                    id: 'palletSecurity',
+                    title: 'Zabezpieczenie folią stretch / taśmami / narożnikami',
+                    description: 'Odpowiednia ilość zwojów folii, brak rozwarstwienia folii',
+                    allowPhoto: true
+                },
+                {
+                    id: 'palletLabel',
+                    title: 'Etykieta paletowa',
+                    description: 'Widoczna',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola adresów i dokumentów': [
+                {
+                    id: 'addressData',
+                    title: 'Poprawność danych adresowych',
+                    description: 'Adres = adres z WZ / systemu / zamówienia',
+                    allowPhoto: true
+                },
+                {
+                    id: 'carrierData',
+                    title: 'Poprawność danych przewoźnika',
+                    description: 'Odpowiednia etykieta: UPS, DACHSER, HELLMANN, własny transport',
+                    allowPhoto: true
+                },
+                {
+                    id: 'waybill',
+                    title: 'List przewozowy / etykieta kurierska',
+                    description: 'Czy dołączono? Czy poprawna wersja?',
+                    allowPhoto: true
+                },
+                {
+                    id: 'commercialDocs',
+                    title: 'Dokumenty handlowe (jeśli wymagane)',
+                    description: '',
+                    allowPhoto: true
+                },
+                {
+                    id: 'customsDocs',
+                    title: 'Dokumenty celne (jeśli dotyczy)',
+                    description: '',
+                    allowPhoto: true
+                }
+            ],
+            'Sprawdzenie klienta specjalnego': [
+                {
+                    id: 'packagingRequirements',
+                    title: 'Wymogi pakowania klienta',
+                    description: 'Konkretny karton, kolor, taśma, etykieta',
+                    allowPhoto: true
+                },
+                {
+                    id: 'markingRequirements',
+                    title: 'Wymogi znakowania (location details)',
+                    description: '',
+                    allowPhoto: true
+                }
+            ],
+            'Kontrola czystości i bezpieczeństwa': [
+                {
+                    id: 'foreignBodies',
+                    title: 'Brak ciał obcych',
+                    description: 'Śruby, folia, luźne elementy',
+                    allowPhoto: true
+                },
+                {
+                    id: 'cleanliness',
+                    title: 'Brak zabrudzeń',
+                    description: 'Tłuszcz, wilgoć',
+                    allowPhoto: true
+                },
+                {
+                    id: 'weight',
+                    title: 'Waga zgodna z dokumentem (jeśli wymagana)',
+                    description: '',
+                    allowPhoto: true
+                }
+            ]
+        };
+
+        // Funkcja do kompresji zdjęcia
+        function compressImage(base64Data, maxWidth = 800, quality = 0.6) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+
+                    // Oblicz nowe wymiary zachowując proporcje
+                    if (width > maxWidth) {
+                        height = (height * maxWidth) / width;
+                        width = maxWidth;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Konwertuj do JPEG z podaną jakością
+                    const compressedData = canvas.toDataURL('image/jpeg', quality);
+                    resolve(compressedData);
+                };
+                img.src = base64Data;
+            });
+        }
+
+        // Funkcja do obliczania rozmiaru base64 w MB
+        function getBase64SizeInMB(base64String) {
+            const base64Data = base64String.split(',')[1];
+            const sizeInBytes = (base64Data.length * 3) / 4;
+            return sizeInBytes / (1024 * 1024);
+        }
+
+        // Funkcja do adaptacyjnej kompresji aby zmieścić się w limicie
+        async function adaptiveCompress(photos, maxTotalMB = 12) {
+            let quality = 0.7;
+            let maxWidth = 1024;
+            let compressed = [];
+            
+            // Pierwsze przejście z domyślnymi ustawieniami
+            for (const photo of photos) {
+                const compressedPhoto = await compressImage(photo, maxWidth, quality);
+                compressed.push(compressedPhoto);
+            }
+
+            // Sprawdź łączny rozmiar
+            let totalSize = compressed.reduce((sum, photo) => sum + getBase64SizeInMB(photo), 0);
+            
+            // Jeśli za duży, kompresuj mocniej
+            while (totalSize > maxTotalMB && quality > 0.3) {
+                quality -= 0.1;
+                maxWidth = Math.max(600, maxWidth - 100);
+                compressed = [];
+                
+                for (const photo of photos) {
+                    const compressedPhoto = await compressImage(photo, maxWidth, quality);
+                    compressed.push(compressedPhoto);
+                }
+                
+                totalSize = compressed.reduce((sum, photo) => sum + getBase64SizeInMB(photo), 0);
+            }
+
+            console.log(`Kompresja zakończona: ${compressed.length} zdjęć, łączny rozmiar: ${totalSize.toFixed(2)} MB, jakość: ${quality}, max szerokość: ${maxWidth}px`);
+            
+            return compressed;
+        }
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function nextStep() {
+            const orderNumber = document.getElementById('orderNumber').value;
+            if (!orderNumber.trim()) {
+                alert('Proszę wprowadzić numer zamówienia');
+                return;
+            }
+            
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep++;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+        }
+
+        function prevStep() {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep--;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+        }
+
+        function selectShipmentType() {
+            const selected = document.querySelector('input[name="shipmentType"]:checked');
+            if (!selected) {
+                alert('Proszę wybrać typ przesyłki');
+                return;
+            }
+
+            shipmentType = selected.value;
+            generateDynamicSteps();
+            
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep++;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+        }
+
+        function generateDynamicSteps() {
+            const checks = shipmentType === 'package' ? packageChecks : palletChecks;
+            const dynamicSteps = document.getElementById('dynamicSteps');
+            dynamicSteps.innerHTML = '';
+
+            let stepCounter = 3;
+            
+            for (const [sectionName, items] of Object.entries(checks)) {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'step';
+                stepDiv.id = 'step' + stepCounter;
+
+                let stepHTML = `<h2 style="margin-bottom: 20px; color: #333;">${sectionName}</h2>`;
+
+                items.forEach(item => {
+                    stepHTML += `
+                        <div class="check-item">
+                            <h3>${item.title}</h3>
+                            ${item.description ? `<p>${item.description.replace(/\n/g, '<br>')}</p>` : ''}
+                            <div class="check-buttons">
+                                <button class="check-btn ok" onclick="setCheckResult('${item.id}', 'OK', this)">✓ OK</button>
+                                <button class="check-btn nok" onclick="setCheckResult('${item.id}', 'NOK', this)">✗ NOK</button>
+                            </div>
+                            ${item.allowPhoto ? `
+                                <div class="photo-upload" id="photo-${item.id}" style="display: none;">
+                                    <div class="photo-upload-buttons">
+                                        <input type="file" id="file-camera-${item.id}" accept="image/*" capture="environment" onchange="handlePhotoUpload('${item.id}', 'camera')" style="display: none;">
+                                        <button class="photo-upload-btn" onclick="document.getElementById('file-camera-${item.id}').click()">
+                                            📷 Zrób zdjęcie
+                                        </button>
+                                        <input type="file" id="file-gallery-${item.id}" accept="image/*" multiple onchange="handlePhotoUpload('${item.id}', 'gallery')" style="display: none;">
+                                        <button class="photo-upload-btn" onclick="document.getElementById('file-gallery-${item.id}').click()">
+                                            🖼️ Wybierz z plików
+                                        </button>
+                                    </div>
+                                    <div class="photo-preview" id="preview-${item.id}"></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+
+                stepHTML += `
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevStep()">Wstecz</button>
+                        <button class="btn btn-primary" onclick="nextCheckStep()">Dalej</button>
+                    </div>
+                `;
+
+                stepDiv.innerHTML = stepHTML;
+                dynamicSteps.appendChild(stepDiv);
+                stepCounter++;
+            }
+
+            // Dodaj krok podsumowania
+            const summaryStep = document.createElement('div');
+            summaryStep.className = 'step';
+            summaryStep.id = 'step' + stepCounter;
+            summaryStep.innerHTML = `
+                <h2 style="margin-bottom: 20px; color: #333;">Podsumowanie kontroli</h2>
+                <div class="summary" id="summaryContent"></div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">Wstecz</button>
+                    <button class="btn btn-primary" onclick="finalizeShipment()">Zatwierdź wysyłkę</button>
+                </div>
+            `;
+            dynamicSteps.appendChild(summaryStep);
+
+            totalSteps = stepCounter;
+        }
+
+        function setCheckResult(itemId, result, button) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.check-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            if (!checkResults[itemId]) {
+                checkResults[itemId] = {
+                    result: result,
+                    photos: []
+                };
+            } else {
+                checkResults[itemId].result = result;
+            }
+
+            const photoUpload = document.getElementById('photo-' + itemId);
+            if (photoUpload) {
+                photoUpload.style.display = result === 'NOK' ? 'block' : 'none';
+            }
+        }
+
+        function handlePhotoUpload(itemId, source) {
+            const fileInput = source === 'camera' 
+                ? document.getElementById('file-camera-' + itemId)
+                : document.getElementById('file-gallery-' + itemId);
+            const preview = document.getElementById('preview-' + itemId);
+            
+            if (!checkResults[itemId]) {
+                checkResults[itemId] = { result: 'NOK', photos: [] };
+            }
+
+            Array.from(fileInput.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoData = e.target.result;
+                    checkResults[itemId].photos.push(photoData);
+                    
+                    const photoItem = document.createElement('div');
+                    photoItem.className = 'photo-item';
+                    
+                    const img = document.createElement('img');
+                    img.src = photoData;
+                    
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'photo-remove';
+                    removeBtn.innerHTML = '×';
+                    removeBtn.onclick = function() {
+                        const index = checkResults[itemId].photos.indexOf(photoData);
+                        if (index > -1) {
+                            checkResults[itemId].photos.splice(index, 1);
+                        }
+                        photoItem.remove();
+                    };
+                    
+                    photoItem.appendChild(img);
+                    photoItem.appendChild(removeBtn);
+                    preview.appendChild(photoItem);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Reset input
+            fileInput.value = '';
+        }
+
+        function nextCheckStep() {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep++;
+            
+            if (currentStep === totalSteps) {
+                generateSummary();
+            }
+            
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+        }
+
+        function generateSummary() {
+            const summaryContent = document.getElementById('summaryContent');
+            let summaryHTML = '<h3>Wyniki kontroli:</h3>';
+
+            const checks = shipmentType === 'package' ? packageChecks : palletChecks;
+            
+            for (const [sectionName, items] of Object.entries(checks)) {
+                summaryHTML += `<div style="margin-top: 20px;"><strong>${sectionName}</strong></div>`;
+                items.forEach(item => {
+                    const result = checkResults[item.id];
+                    const status = result ? result.result : 'BRAK';
+                    const statusClass = status === 'OK' ? 'status-ok' : 'status-nok';
+                    const photoCount = result && result.photos ? result.photos.length : 0;
+                    const photoInfo = photoCount > 0 ? ` (${photoCount} zdjęć)` : '';
+                    
+                    summaryHTML += `
+                        <div class="summary-item">
+                            <span>${item.title}${photoInfo}</span>
+                            <span class="status-badge ${statusClass}">${status}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            summaryContent.innerHTML = summaryHTML;
+        }
+
+        async function generateExcelWithImages() {
+            const orderNumber = document.getElementById('orderNumber').value;
+            const currentDate = new Date();
+            const dateStr = currentDate.toLocaleDateString('pl-PL');
+            const timeStr = currentDate.toLocaleTimeString('pl-PL');
+            const shipmentTypeText = shipmentType === 'package' ? 'Paczka' : 'Paleta';
+            
+            const checks = shipmentType === 'package' ? packageChecks : palletChecks;
+            const hasNOK = Object.values(checkResults).some(r => r.result === 'NOK');
+            const finalStatus = hasNOK ? 'NIEZATWIERDZONA' : 'ZATWIERDZONA';
+
+            // Zbierz wszystkie zdjęcia
+            const allPhotos = [];
+            for (const result of Object.values(checkResults)) {
+                if (result.photos && result.photos.length > 0) {
+                    allPhotos.push(...result.photos);
+                }
+            }
+
+            // Kompresuj zdjęcia
+            document.getElementById('loadingProgress').textContent = `Kompresowanie ${allPhotos.length} zdjęć...`;
+            const compressedPhotos = await adaptiveCompress(allPhotos, 12);
+            
+            // Mapowanie oryginalnych zdjęć na skompresowane
+            const photoMap = new Map();
+            let photoIndex = 0;
+            for (const result of Object.values(checkResults)) {
+                if (result.photos && result.photos.length > 0) {
+                    result.compressedPhotos = [];
+                    for (let i = 0; i < result.photos.length; i++) {
+                        result.compressedPhotos.push(compressedPhotos[photoIndex]);
+                        photoIndex++;
+                    }
+                }
+            }
+
+            document.getElementById('loadingProgress').textContent = 'Tworzenie pliku Excel...';
+
+            // Utwórz workbook
+            const workbook = new ExcelJS.Workbook();
+            const worksheet = workbook.addWorksheet('Kontrola');
+
+            // Ustaw szerokości kolumn
+            worksheet.columns = [
+                { width: 30 },
+                { width: 50 },
+                { width: 15 },
+                { width: 15 }
+            ];
+
+            // Nagłówek
+            worksheet.addRow(['RAPORT KONTROLI WYSYŁKI']).font = { bold: true, size: 16 };
+            worksheet.addRow([]);
+            worksheet.addRow(['Data kontroli:', dateStr]);
+            worksheet.addRow(['Godzina:', timeStr]);
+            worksheet.addRow(['Numer zamówienia:', orderNumber]);
+            worksheet.addRow(['Typ przesyłki:', shipmentTypeText]);
+            worksheet.addRow(['Status końcowy:', finalStatus]).font = { bold: true };
+            worksheet.addRow([]);
+            worksheet.addRow(['SZCZEGÓŁY KONTROLI']).font = { bold: true, size: 14 };
+            worksheet.addRow([]);
+            
+            // Nagłówki kolumn
+            const headerRow = worksheet.addRow(['Sekcja', 'Pozycja kontrolna', 'Status', 'Liczba zdjęć']);
+            headerRow.font = { bold: true };
+            headerRow.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: { argb: 'FFE0E0E0' }
+            };
+
+            let currentRow = worksheet.lastRow.number + 1;
+
+            // Dane kontroli ze zdjęciami
+            for (const [sectionName, items] of Object.entries(checks)) {
+                for (let i = 0; i < items.length; i++) {
+                    const item = items[i];
+                    const result = checkResults[item.id];
+                    const status = result ? result.result : 'BRAK';
+                    const photoCount = result && result.compressedPhotos ? result.compressedPhotos.length : 0;
+                    
+                    const dataRow = worksheet.addRow([
+                        i === 0 ? sectionName : '',
+                        item.title,
+                        status,
+                        photoCount
+                    ]);
+
+                    // Koloruj status
+                    const statusCell = dataRow.getCell(3);
+                    if (status === 'OK') {
+                        statusCell.fill = {
+                            type: 'pattern',
+                            pattern: 'solid',
+                            fgColor: { argb: 'FFD1FAE5' }
+                        };
+                        statusCell.font = { color: { argb: 'FF065F46' }, bold: true };
+                    } else if (status === 'NOK') {
+                        statusCell.fill = {
+                            type: 'pattern',
+                            pattern: 'solid',
+                            fgColor: { argb: 'FFFEE2E2' }
+                        };
+                        statusCell.font = { color: { argb: 'FF991B1B' }, bold: true };
+                    }
+
+                    // Dodaj zdjęcia jeśli istnieją
+                    if (result && result.compressedPhotos && result.compressedPhotos.length > 0) {
+                        worksheet.addRow([]); // Pusta linia przed zdjęciami
+                        currentRow = worksheet.lastRow.number;
+                        
+                        const photoRow = worksheet.addRow(['', 'Zdjęcia dokumentacyjne:']);
+                        photoRow.font = { italic: true };
+                        currentRow = worksheet.lastRow.number;
+
+                        for (let photoIndex = 0; photoIndex < result.compressedPhotos.length; photoIndex++) {
+                            const photoData = result.compressedPhotos[photoIndex];
+                            
+                            // Konwertuj base64 do bufora
+                            const base64Data = photoData.split(',')[1];
+                            const imageId = workbook.addImage({
+                                base64: base64Data,
+                                extension: 'jpeg',
+                            });
+
+                            // Dodaj zdjęcie do arkusza
+                            const rowHeight = 120;
+                            worksheet.getRow(currentRow + photoIndex).height = rowHeight * 0.75;
+                            
+                            worksheet.addImage(imageId, {
+                                tl: { col: 1, row: currentRow - 1 + photoIndex },
+                                ext: { width: 160, height: 120 }
+                            });
+                        }
+                        
+                        // Dodaj puste wiersze dla zdjęć
+                        for (let j = 0; j < result.compressedPhotos.length; j++) {
+                            worksheet.addRow([]);
+                        }
+                        currentRow = worksheet.lastRow.number;
+                    }
+
+                    currentRow = worksheet.lastRow.number + 1;
+                }
+            }
+
+            // Podsumowanie
+            worksheet.addRow([]);
+            const summaryHeader = worksheet.addRow(['PODSUMOWANIE']);
+            summaryHeader.font = { bold: true, size: 14 };
+            
+            const totalChecks = Object.keys(checkResults).length;
+            const okCount = Object.values(checkResults).filter(r => r.result === 'OK').length;
+            const nokCount = Object.values(checkResults).filter(r => r.result === 'NOK').length;
+            const totalPhotos = Object.values(checkResults).reduce((sum, r) => sum + (r.photos ? r.photos.length : 0), 0);
+            
+            worksheet.addRow(['Łączna liczba kontroli:', totalChecks]);
+            worksheet.addRow(['Pozycji OK:', okCount]);
+            worksheet.addRow(['Pozycji NOK:', nokCount]);
+            worksheet.addRow(['Łączna liczba zdjęć:', totalPhotos]);
+
+            document.getElementById('loadingProgress').textContent = 'Zapisywanie pliku...';
+
+            // Zapisz plik
+            const buffer = await workbook.xlsx.writeBuffer();
+            const fileSizeMB = buffer.byteLength / (1024 * 1024);
+            console.log(`Rozmiar pliku Excel: ${fileSizeMB.toFixed(2)} MB`);
+            
+            const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Kontrola_${orderNumber}_${dateStr.replace(/\./g, '-')}_${timeStr.replace(/:/g, '-')}.xlsx`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function resetForm() {
+            // Resetuj wartości
+            document.getElementById('orderNumber').value = '';
+            const radioButtons = document.querySelectorAll('input[name="shipmentType"]');
+            radioButtons.forEach(radio => radio.checked = false);
+            
+            // Wyczyść wyniki
+            checkResults = {};
+            shipmentType = '';
+            
+            // Wyczyść dynamiczne kroki
+            document.getElementById('dynamicSteps').innerHTML = '';
+            
+            // Powrót do kroku 1
+            const allSteps = document.querySelectorAll('.step');
+            allSteps.forEach(step => step.classList.remove('active'));
+            
+            currentStep = 1;
+            totalSteps = 2;
+            document.getElementById('step1').classList.add('active');
+            updateProgress();
+        }
+
+        async function finalizeShipment() {
+            // Pokaż loading
+            document.getElementById('loadingOverlay').classList.add('active');
+            document.getElementById('loadingProgress').textContent = 'Przygotowywanie...';
+            
+            try {
+                // Generuj Excel z zdjęciami
+                await generateExcelWithImages();
+                
+                // Poczekaj chwilę na pobranie pliku
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                    resetForm();
+                }, 1000);
+            } catch (error) {
+                console.error('Błąd podczas generowania raportu:', error);
+                alert('Wystąpił błąd podczas generowania raportu. Spróbuj ponownie.');
+                document.getElementById('loadingOverlay').classList.remove('active');
+            }
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>
