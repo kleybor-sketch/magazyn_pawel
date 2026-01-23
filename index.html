@@ -5,47 +5,115 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontrola Wysyłki</title>
     <style>
+        :root {
+            --bg: #0b1020;
+            --panel: rgba(255,255,255,.06);
+            --panel-2: rgba(255,255,255,.08);
+            --stroke: rgba(255,255,255,.12);
+            --text: rgba(255,255,255,.92);
+            --muted: rgba(255,255,255,.65);
+            --muted2: rgba(255,255,255,.45);
+            --accent: #7c5cff;
+            --accent2: #27e6a7;
+            --danger: #ff4d6d;
+            --warn: #ffb020;
+            --ok: #2ee59d;
+            --na: #6b7280;
+            --shadow: 0 18px 50px rgba(0,0,0,.55);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font);
+            color: var(--text);
+            background:
+                radial-gradient(1000px 600px at 20% 10%, rgba(124,92,255,.22), transparent 60%),
+                radial-gradient(900px 500px at 85% 15%, rgba(39,230,167,.18), transparent 60%),
+                radial-gradient(900px 700px at 60% 110%, rgba(255,77,109,.14), transparent 60%),
+                var(--bg);
             min-height: 100vh;
             padding: 20px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
+            margin-bottom: 24px;
             text-align: center;
         }
 
         .header h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
+            font-size: clamp(24px, 4vw, 32px);
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
         }
 
         .header p {
-            opacity: 0.9;
+            color: var(--muted);
             font-size: 14px;
         }
 
-        .content {
-            padding: 30px;
+        .card {
+            background: linear-gradient(180deg, var(--panel), rgba(255,255,255,.03));
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag {
+            font-size: 11px;
+            color: var(--muted);
+            padding: 6px 12px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 999px;
+            background: rgba(255,255,255,.04);
+        }
+
+        .card-body {
+            padding: 24px;
         }
 
         .step {
@@ -54,13 +122,13 @@
 
         .step.active {
             display: block;
-            animation: fadeIn 0.3s ease-in;
+            animation: fadeInUp 0.4s ease-out;
         }
 
-        @keyframes fadeIn {
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(20px);
             }
             to {
                 opacity: 1;
@@ -69,42 +137,47 @@
         }
 
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-            font-size: 14px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 0.3px;
         }
 
         input[type="text"],
         input[type="number"] {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e1e8ed;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s ease;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(10,14,30,.55);
+            color: var(--text);
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+            font-size: 15px;
         }
 
-        input[type="text"]:focus,
-        input[type="number"]:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        input::placeholder {
+            color: rgba(255,255,255,.38);
+        }
+
+        input:focus {
+            border-color: rgba(124,92,255,.55);
+            box-shadow: 0 0 0 4px rgba(124,92,255,.18);
         }
 
         .radio-group {
-            display: flex;
-            gap: 15px;
-            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
         }
 
         .radio-option {
-            flex: 1;
             position: relative;
         }
 
@@ -114,88 +187,146 @@
         }
 
         .radio-option label {
-            display: block;
-            padding: 15px;
-            border: 2px solid #e1e8ed;
-            border-radius: 8px;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 16px;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-weight: 600;
+            background: rgba(255,255,255,.03);
+            min-height: 70px;
+        }
+
+        .radio-option label:hover {
+            border-color: var(--accent);
+            background: rgba(124,92,255,.08);
         }
 
         .radio-option input[type="radio"]:checked + label {
-            background: #667eea;
-            color: white;
-            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(124,92,255,.85), rgba(124,92,255,.55));
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(124,92,255,.18);
+            transform: scale(1.02);
         }
 
         .check-item {
-            background: #f8f9fa;
-            border-radius: 8px;
+            background: rgba(255,255,255,.03);
+            border-radius: 16px;
             padding: 20px;
-            margin-bottom: 15px;
-            border-left: 4px solid #667eea;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,.10);
+            transition: all 0.3s ease;
+        }
+
+        .check-item:hover {
+            background: rgba(255,255,255,.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .check-item.incomplete {
+            border-color: var(--danger);
+            background: rgba(255,77,109,.08);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
         }
 
         .check-item h3 {
-            font-size: 16px;
-            margin-bottom: 12px;
-            color: #333;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: var(--text);
         }
 
         .check-item p {
             font-size: 13px;
-            color: #666;
-            margin-bottom: 12px;
+            color: var(--muted2);
+            margin-bottom: 14px;
             line-height: 1.6;
         }
 
         .check-buttons {
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 10px;
         }
 
         .check-btn {
-            flex: 1;
             padding: 12px;
-            border: 2px solid #e1e8ed;
-            border-radius: 8px;
-            background: white;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 12px;
+            background: rgba(255,255,255,.04);
             cursor: pointer;
             font-weight: 600;
             transition: all 0.3s ease;
             font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--muted);
         }
 
         .check-btn.ok {
-            color: #10b981;
-            border-color: #10b981;
+            border-color: rgba(46,229,157,.25);
         }
 
-        .check-btn.ok:hover,
+        .check-btn.ok:hover {
+            background: rgba(46,229,157,.12);
+            border-color: var(--ok);
+        }
+
         .check-btn.ok.active {
-            background: #10b981;
-            color: white;
+            background: linear-gradient(180deg, rgba(46,229,157,1), rgba(46,229,157,.75));
+            color: #07160f;
+            border-color: var(--ok);
+            box-shadow: 0 4px 12px rgba(46,229,157,.3);
         }
 
         .check-btn.nok {
-            color: #ef4444;
-            border-color: #ef4444;
+            border-color: rgba(255,77,109,.25);
         }
 
-        .check-btn.nok:hover,
+        .check-btn.nok:hover {
+            background: rgba(255,77,109,.12);
+            border-color: var(--danger);
+        }
+
         .check-btn.nok.active {
-            background: #ef4444;
-            color: white;
+            background: linear-gradient(180deg, rgba(255,77,109,1), rgba(255,77,109,.78));
+            color: #2a060d;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(255,77,109,.3);
+        }
+
+        .check-btn.na {
+            border-color: rgba(107,114,128,.25);
+        }
+
+        .check-btn.na:hover {
+            background: rgba(107,114,128,.12);
+            border-color: var(--na);
+        }
+
+        .check-btn.na.active {
+            background: linear-gradient(180deg, rgba(107,114,128,1), rgba(107,114,128,.78));
+            color: #1f2937;
+            border-color: var(--na);
+            box-shadow: 0 4px 12px rgba(107,114,128,.3);
         }
 
         .photo-upload {
-            margin-top: 15px;
-            padding: 15px;
-            background: #fff3cd;
-            border-radius: 8px;
-            border: 2px dashed #ffc107;
+            margin-top: 16px;
+            padding: 18px;
+            background: rgba(255,176,32,.08);
+            border-radius: 16px;
+            border: 2px dashed rgba(255,176,32,.3);
         }
 
         .photo-upload input[type="file"] {
@@ -203,22 +334,22 @@
         }
 
         .photo-upload-buttons {
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .photo-upload-btn {
-            flex: 1;
             padding: 12px;
-            border: 2px solid #ffc107;
-            border-radius: 8px;
-            background: white;
+            border: 1px solid rgba(255,176,32,.35);
+            border-radius: 12px;
+            background: rgba(255,255,255,.04);
             cursor: pointer;
             font-weight: 600;
             transition: all 0.3s ease;
             font-size: 14px;
-            color: #856404;
+            color: var(--warn);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -226,38 +357,47 @@
         }
 
         .photo-upload-btn:hover {
-            background: #ffc107;
-            color: white;
+            background: rgba(255,176,32,.15);
+            transform: translateY(-2px);
         }
 
         .photo-preview {
-            margin-top: 10px;
-            display: flex;
-            flex-wrap: wrap;
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
             gap: 10px;
         }
 
         .photo-item {
             position: relative;
-            width: 100px;
-            height: 100px;
+            width: 100%;
+            padding-top: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
         .photo-preview img {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 8px;
-            border: 2px solid #ffc107;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
         }
 
         .photo-remove {
             position: absolute;
-            top: -8px;
-            right: -8px;
-            width: 24px;
-            height: 24px;
-            background: #ef4444;
+            top: 6px;
+            right: 6px;
+            width: 26px;
+            height: 26px;
+            background: var(--danger);
             color: white;
             border: 2px solid white;
             border-radius: 50%;
@@ -265,88 +405,95 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: bold;
-            line-height: 1;
+            z-index: 10;
+            transition: all 0.3s ease;
         }
 
         .photo-remove:hover {
             background: #dc2626;
+            transform: scale(1.1);
         }
 
         .btn-group {
             display: flex;
-            gap: 15px;
-            margin-top: 30px;
+            gap: 12px;
+            margin-top: 32px;
         }
 
         .btn {
             flex: 1;
-            padding: 16px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
+            padding: 14px 20px;
+            border: 1px solid rgba(255,255,255,.14);
+            background: rgba(255,255,255,.04);
+            color: var(--text);
+            border-radius: 14px;
             cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.3px;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            border-color: rgba(255,255,255,.22);
+            transform: translateY(-2px);
         }
 
         .btn-primary {
-            background: #667eea;
-            color: white;
+            border-color: rgba(124,92,255,.55);
+            background: linear-gradient(180deg, rgba(124,92,255,1), rgba(124,92,255,.62));
+            box-shadow: 0 14px 30px rgba(124,92,255,.18);
         }
 
         .btn-primary:hover {
-            background: #5568d3;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 18px 40px rgba(124,92,255,.25);
         }
 
         .btn-secondary {
-            background: #e1e8ed;
-            color: #333;
-        }
-
-        .btn-secondary:hover {
-            background: #cbd5e0;
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+            background: rgba(255,255,255,.06);
         }
 
         .progress-bar {
             height: 6px;
-            background: #e1e8ed;
+            background: rgba(255,255,255,.08);
             border-radius: 3px;
             overflow: hidden;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            transition: width 0.3s ease;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(124,92,255,.5);
         }
 
         .summary {
-            background: #f8f9fa;
-            border-radius: 8px;
+            background: rgba(255,255,255,.03);
+            border-radius: 16px;
             padding: 20px;
             margin-bottom: 20px;
         }
 
         .summary h3 {
-            margin-bottom: 15px;
-            color: #333;
+            margin-bottom: 16px;
+            color: var(--text);
+            font-size: 16px;
         }
 
         .summary-item {
             display: flex;
             justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #e1e8ed;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,.08);
         }
 
         .summary-item:last-child {
@@ -354,48 +501,35 @@
         }
 
         .status-badge {
-            padding: 4px 12px;
-            border-radius: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         .status-ok {
-            background: #d1fae5;
-            color: #065f46;
+            background: rgba(46,229,157,.15);
+            color: var(--ok);
+            border: 1px solid rgba(46,229,157,.3);
         }
 
         .status-nok {
-            background: #fee2e2;
-            color: #991b1b;
+            background: rgba(255,77,109,.15);
+            color: var(--danger);
+            border: 1px solid rgba(255,77,109,.3);
         }
 
-        .final-result {
-            text-align: center;
-            padding: 40px 20px;
+        .status-na {
+            background: rgba(107,114,128,.15);
+            color: var(--na);
+            border: 1px solid rgba(107,114,128,.3);
         }
 
-        .final-result .icon {
-            font-size: 80px;
-            margin-bottom: 20px;
-        }
-
-        .final-result h2 {
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
-
-        .final-result.approved .icon {
-            color: #10b981;
-        }
-
-        .final-result.rejected .icon {
-            color: #ef4444;
-        }
-
-        .section-divider {
-            border-top: 2px solid #e1e8ed;
-            margin: 30px 0;
+        .status-missing {
+            background: rgba(255,176,32,.15);
+            color: var(--warn);
+            border: 1px solid rgba(255,176,32,.3);
         }
 
         .loading-overlay {
@@ -405,7 +539,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(11,16,32,.95);
+            backdrop-filter: blur(8px);
             z-index: 9999;
             justify-content: center;
             align-items: center;
@@ -416,20 +551,22 @@
         }
 
         .loading-content {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
+            background: linear-gradient(180deg, var(--panel), rgba(255,255,255,.03));
+            border: 1px solid var(--stroke);
+            padding: 40px;
+            border-radius: 24px;
             text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
         }
 
         .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
+            border: 4px solid rgba(255,255,255,.1);
+            border-top: 4px solid var(--accent);
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
+            margin: 0 auto 24px;
         }
 
         @keyframes spin {
@@ -437,29 +574,58 @@
             100% { transform: rotate(360deg); }
         }
 
+        .loading-content p {
+            font-size: 16px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        #loadingProgress {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-error {
+            background: rgba(255,77,109,.12);
+            border: 1px solid rgba(255,77,109,.3);
+            color: var(--danger);
+        }
+
         @media (max-width: 600px) {
-            .container {
-                border-radius: 0;
-            }
-
-            .header {
-                padding: 20px;
-            }
-
-            .header h1 {
-                font-size: 24px;
-            }
-
-            .content {
-                padding: 20px;
-            }
-
             .btn-group {
                 flex-direction: column;
             }
 
-            .photo-upload-buttons {
-                flex-direction: column;
+            .photo-upload-buttons,
+            .check-buttons,
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+
+            .card-body {
+                padding: 16px;
             }
         }
     </style>
@@ -469,56 +635,122 @@
         <div class="loading-content">
             <div class="spinner"></div>
             <p>Generowanie raportu z zdjęciami...</p>
-            <p id="loadingProgress" style="margin-top: 10px; font-size: 14px; color: #666;"></p>
+            <p id="loadingProgress"></p>
         </div>
     </div>
 
     <div class="container">
         <div class="header">
-            <h1>🚚 Kontrola Wysyłki</h1>
+            <h1>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="2" width="6" height="4" rx="1"/>
+                    <path d="M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/>
+                    <polyline points="9 14 11 16 15 12"/>
+                </svg>
+                <span>Kontrola Wysyłki</span>
+            </h1>
             <p>System weryfikacji zamówień i palet</p>
         </div>
 
-        <div class="content">
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-            </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
 
-            <!-- Krok 1: Numer zamówienia -->
+        <div class="card">
+            <!-- Krok 1: Dane podstawowe -->
             <div class="step active" id="step1">
-                <div class="form-group">
-                    <label for="orderNumber">Numer zamówienia</label>
-                    <input type="text" id="orderNumber" placeholder="Wprowadź numer zamówienia" required>
+                <div class="card-header">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                        Dane podstawowe
+                    </h2>
+                    <span class="tag">Krok 1</span>
                 </div>
-                <div class="btn-group">
-                    <button class="btn btn-primary" onclick="nextStep()">Dalej</button>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="orderNumber">Numer zamówienia</label>
+                        <input type="text" id="orderNumber" placeholder="np. ZAM-2025-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="controllerName">Osoba kontrolująca</label>
+                        <input type="text" id="controllerName" placeholder="np. Jan Kowalski" required>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="nextStep()">
+                            Dalej
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- Krok 2: Wybór typu -->
             <div class="step" id="step2">
-                <div class="form-group">
-                    <label>Wybierz typ przesyłki</label>
-                    <div class="radio-group">
-                        <div class="radio-option">
-                            <input type="radio" name="shipmentType" id="package" value="package">
-                            <label for="package">📦 Paczka</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="shipmentType" id="pallet" value="pallet">
-                            <label for="pallet">🏗️ Paleta</label>
+                <div class="card-header">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                        </svg>
+                        Typ przesyłki
+                    </h2>
+                    <span class="tag">Krok 2</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Wybierz typ przesyłki</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="shipmentType" id="package" value="package">
+                                <label for="package">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                    </svg>
+                                    <span>Paczka</span>
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="shipmentType" id="pallet" value="pallet">
+                                <label for="pallet">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="5" rx="1"/>
+                                        <line x1="7" y1="4" x2="7" y2="9"/>
+                                        <line x1="12" y1="4" x2="12" y2="9"/>
+                                        <line x1="17" y1="4" x2="17" y2="9"/>
+                                        <rect x="4" y="11" width="4" height="4" rx="1"/>
+                                        <rect x="10" y="11" width="4" height="4" rx="1"/>
+                                        <rect x="16" y="11" width="4" height="4" rx="1"/>
+                                        <rect x="3" y="17" width="18" height="3" rx="1"/>
+                                    </svg>
+                                    <span>Paleta</span>
+                                </label>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="btn-group">
-                    <button class="btn btn-secondary" onclick="prevStep()">Wstecz</button>
-                    <button class="btn btn-primary" onclick="selectShipmentType()">Dalej</button>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevStep()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            Wstecz
+                        </button>
+                        <button class="btn btn-primary" onclick="selectShipmentType()">
+                            Dalej
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Kroki dla PACZKI i PALETY będą generowane dynamicznie -->
+            <!-- Dynamiczne kroki -->
             <div id="dynamicSteps"></div>
-
         </div>
     </div>
 
@@ -535,20 +767,23 @@
                 {
                     id: 'orderVerification',
                     title: 'Weryfikacja numeru zamówienia',
-                    description: '✓ skan: "Zamówienie zgodne"\n✗ skan: "Niezgodność – złe zamówienie"',
-                    allowPhoto: true
+                    description: '✓ skan: "Zamówienie zgodne" | ✗ skan: "Niezgodność – złe zamówienie"',
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'quantityVerification',
                     title: 'Weryfikacja ilości towaru',
                     description: 'Porównanie PICK list vs dokument wysyłkowy',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'productVerification',
                     title: 'Weryfikacja właściwego produktu',
                     description: 'Zgodność towaru z zamówieniem',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 }
             ],
             'Kontrola opakowania produktu': [
@@ -556,13 +791,15 @@
                     id: 'unitPackaging',
                     title: 'Stan opakowania jednostkowego',
                     description: 'Brak uszkodzeń, dziur, wgnieceń',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'unitLabels',
                     title: 'Zgodność etykiet jednostkowych',
                     description: 'Etykieta produktu obecna i czytelna',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 }
             ],
             'Kontrola pakowania zewnętrznego': [
@@ -570,25 +807,29 @@
                     id: 'cartonSize',
                     title: 'Właściwy rozmiar i typ kartonu',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'cartonCondition',
                     title: 'Stan kartonu',
                     description: 'Brak przetarć, dziur, wgnieceń, wilgoci',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'cartonSealing',
                     title: 'Prawidłowe zamknięcie i zaklejenie',
                     description: 'Odpowiedni rodzaj taśmy, zaklejenie zgodne z procedurą',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'shippingLabel',
                     title: 'Czytelność i poprawność etykiety wysyłkowej',
                     description: 'Czy możliwe jest zeskanowanie kodu',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 }
             ],
             'Kontrola adresów i dokumentów': [
@@ -596,31 +837,36 @@
                     id: 'addressData',
                     title: 'Poprawność danych adresowych',
                     description: 'Adres = adres z WZ / systemu / zamówienia',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'carrierData',
                     title: 'Poprawność danych przewoźnika',
                     description: 'Odpowiednia etykieta: UPS, DACHSER, HELLMANN, własny transport',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'waybill',
                     title: 'List przewozowy / etykieta kurierska',
                     description: 'Czy dołączono? Czy poprawna wersja?',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'commercialDocs',
                     title: 'Dokumenty handlowe (jeśli wymagane)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 },
                 {
                     id: 'customsDocs',
                     title: 'Dokumenty celne (jeśli dotyczy)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 }
             ],
             'Sprawdzenie klienta specjalnego': [
@@ -628,13 +874,15 @@
                     id: 'packagingRequirements',
                     title: 'Wymogi pakowania klienta',
                     description: 'Konkretny karton, kolor, taśma, etykieta',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 },
                 {
                     id: 'markingRequirements',
                     title: 'Wymogi znakowania (location details)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 }
             ],
             'Kontrola czystości i bezpieczeństwa': [
@@ -642,19 +890,22 @@
                     id: 'foreignBodies',
                     title: 'Brak ciał obcych',
                     description: 'Śruby, folia, luźne elementy',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'cleanliness',
                     title: 'Brak zabrudzeń',
                     description: 'Tłuszcz, wilgoć',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'weight',
                     title: 'Waga zgodna z dokumentem (jeśli wymagana)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 }
             ]
         };
@@ -664,8 +915,9 @@
                 {
                     id: 'orderVerification',
                     title: 'Weryfikacja numeru zamówienia',
-                    description: '✓ skan: "Zamówienie zgodne"\n✗ skan: "Niezgodność – złe zamówienie"',
-                    allowPhoto: true
+                    description: '✓ skan: "Zamówienie zgodne" | ✗ skan: "Niezgodność – złe zamówienie"',
+                    allowPhoto: true,
+                    allowNA: false
                 }
             ],
             'Kontrola opakowań': [
@@ -673,19 +925,22 @@
                     id: 'cartonCondition',
                     title: 'Stan kartonu',
                     description: 'Brak przetarć, dziur, wgnieceń, wilgoci',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'cartonSealing',
                     title: 'Prawidłowe zamknięcie i zaklejenie',
                     description: 'Odpowiedni rodzaj taśmy, zaklejenie zgodne z procedurą',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'shippingLabel',
                     title: 'Czytelność i poprawność etykiety wysyłkowej',
                     description: 'Czy możliwe jest zeskanowanie kodu',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 }
             ],
             'Kontrola palety': [
@@ -693,25 +948,29 @@
                     id: 'palletCondition',
                     title: 'Stan palety',
                     description: 'Paleta EUR/EPAL nieuszkodzona, brak pęknięć, brak wystających gwoździi',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'palletStability',
                     title: 'Stabilność ułożenia',
                     description: 'Brak zwisów poza obrys palety (bardzo ważne!)',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'palletSecurity',
                     title: 'Zabezpieczenie folią stretch / taśmami / narożnikami',
                     description: 'Odpowiednia ilość zwojów folii, brak rozwarstwienia folii',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'palletLabel',
                     title: 'Etykieta paletowa',
                     description: 'Widoczna',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 }
             ],
             'Kontrola adresów i dokumentów': [
@@ -719,31 +978,36 @@
                     id: 'addressData',
                     title: 'Poprawność danych adresowych',
                     description: 'Adres = adres z WZ / systemu / zamówienia',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'carrierData',
                     title: 'Poprawność danych przewoźnika',
                     description: 'Odpowiednia etykieta: UPS, DACHSER, HELLMANN, własny transport',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'waybill',
                     title: 'List przewozowy / etykieta kurierska',
                     description: 'Czy dołączono? Czy poprawna wersja?',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'commercialDocs',
                     title: 'Dokumenty handlowe (jeśli wymagane)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 },
                 {
                     id: 'customsDocs',
                     title: 'Dokumenty celne (jeśli dotyczy)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 }
             ],
             'Sprawdzenie klienta specjalnego': [
@@ -751,13 +1015,15 @@
                     id: 'packagingRequirements',
                     title: 'Wymogi pakowania klienta',
                     description: 'Konkretny karton, kolor, taśma, etykieta',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 },
                 {
                     id: 'markingRequirements',
                     title: 'Wymogi znakowania (location details)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 }
             ],
             'Kontrola czystości i bezpieczeństwa': [
@@ -765,24 +1031,26 @@
                     id: 'foreignBodies',
                     title: 'Brak ciał obcych',
                     description: 'Śruby, folia, luźne elementy',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'cleanliness',
                     title: 'Brak zabrudzeń',
                     description: 'Tłuszcz, wilgoć',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: false
                 },
                 {
                     id: 'weight',
                     title: 'Waga zgodna z dokumentem (jeśli wymagana)',
                     description: '',
-                    allowPhoto: true
+                    allowPhoto: true,
+                    allowNA: true
                 }
             ]
         };
 
-        // Funkcja do kompresji zdjęcia
         function compressImage(base64Data, maxWidth = 800, quality = 0.6) {
             return new Promise((resolve) => {
                 const img = new Image();
@@ -791,7 +1059,6 @@
                     let width = img.width;
                     let height = img.height;
 
-                    // Oblicz nowe wymiary zachowując proporcje
                     if (width > maxWidth) {
                         height = (height * maxWidth) / width;
                         width = maxWidth;
@@ -803,7 +1070,6 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    // Konwertuj do JPEG z podaną jakością
                     const compressedData = canvas.toDataURL('image/jpeg', quality);
                     resolve(compressedData);
                 };
@@ -811,29 +1077,24 @@
             });
         }
 
-        // Funkcja do obliczania rozmiaru base64 w MB
         function getBase64SizeInMB(base64String) {
             const base64Data = base64String.split(',')[1];
             const sizeInBytes = (base64Data.length * 3) / 4;
             return sizeInBytes / (1024 * 1024);
         }
 
-        // Funkcja do adaptacyjnej kompresji aby zmieścić się w limicie
         async function adaptiveCompress(photos, maxTotalMB = 12) {
             let quality = 0.7;
             let maxWidth = 1024;
             let compressed = [];
             
-            // Pierwsze przejście z domyślnymi ustawieniami
             for (const photo of photos) {
                 const compressedPhoto = await compressImage(photo, maxWidth, quality);
                 compressed.push(compressedPhoto);
             }
 
-            // Sprawdź łączny rozmiar
             let totalSize = compressed.reduce((sum, photo) => sum + getBase64SizeInMB(photo), 0);
             
-            // Jeśli za duży, kompresuj mocniej
             while (totalSize > maxTotalMB && quality > 0.3) {
                 quality -= 0.1;
                 maxWidth = Math.max(600, maxWidth - 100);
@@ -847,7 +1108,7 @@
                 totalSize = compressed.reduce((sum, photo) => sum + getBase64SizeInMB(photo), 0);
             }
 
-            console.log(`Kompresja zakończona: ${compressed.length} zdjęć, łączny rozmiar: ${totalSize.toFixed(2)} MB, jakość: ${quality}, max szerokość: ${maxWidth}px`);
+            console.log(`Kompresja: ${compressed.length} zdjęć, ${totalSize.toFixed(2)} MB, jakość: ${quality}, szerokość: ${maxWidth}px`);
             
             return compressed;
         }
@@ -857,10 +1118,42 @@
             document.getElementById('progressFill').style.width = progress + '%';
         }
 
+        function showAlert(message, type = 'error') {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>${message}</span>
+            `;
+
+            const currentStepElement = document.querySelector('.step.active .card-body');
+            currentStepElement.insertBefore(alert, currentStepElement.firstChild);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
         function nextStep() {
             const orderNumber = document.getElementById('orderNumber').value;
+            const controllerName = document.getElementById('controllerName').value;
+            
             if (!orderNumber.trim()) {
-                alert('Proszę wprowadzić numer zamówienia');
+                showAlert('Proszę wprowadzić numer zamówienia');
+                return;
+            }
+            
+            if (!controllerName.trim()) {
+                showAlert('Proszę wprowadzić osobę kontrolującą');
                 return;
             }
             
@@ -880,7 +1173,7 @@
         function selectShipmentType() {
             const selected = document.querySelector('input[name="shipmentType"]:checked');
             if (!selected) {
-                alert('Proszę wybrać typ przesyłki');
+                showAlert('Proszę wybrać typ przesyłki');
                 return;
             }
 
@@ -891,6 +1184,52 @@
             currentStep++;
             document.getElementById('step' + currentStep).classList.add('active');
             updateProgress();
+        }
+
+        function getCurrentStepChecks() {
+            const checks = shipmentType === 'package' ? packageChecks : palletChecks;
+            const sections = Object.keys(checks);
+            const sectionIndex = currentStep - 3;
+            
+            if (sectionIndex >= 0 && sectionIndex < sections.length) {
+                const sectionName = sections[sectionIndex];
+                return checks[sectionName];
+            }
+            return [];
+        }
+
+        function validateCurrentStep() {
+            const currentChecks = getCurrentStepChecks();
+            const missingChecks = [];
+
+            currentChecks.forEach(check => {
+                if (!checkResults[check.id] || !checkResults[check.id].result) {
+                    missingChecks.push(check.id);
+                }
+            });
+
+            if (missingChecks.length > 0) {
+                missingChecks.forEach(id => {
+                    const checkItem = document.querySelector(`[data-check-id="${id}"]`);
+                    if (checkItem) {
+                        checkItem.classList.add('incomplete');
+                        setTimeout(() => {
+                            checkItem.classList.remove('incomplete');
+                        }, 2000);
+                    }
+                });
+
+                showAlert('Proszę zaznaczyć wszystkie pozycje kontrolne przed przejściem dalej');
+                
+                const firstMissing = document.querySelector(`[data-check-id="${missingChecks[0]}"]`);
+                if (firstMissing) {
+                    firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                return false;
+            }
+
+            return true;
         }
 
         function generateDynamicSteps() {
@@ -905,27 +1244,83 @@
                 stepDiv.className = 'step';
                 stepDiv.id = 'step' + stepCounter;
 
-                let stepHTML = `<h2 style="margin-bottom: 20px; color: #333;">${sectionName}</h2>`;
+                let stepHTML = `
+                    <div class="card-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 11 12 14 22 4"/>
+                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                            </svg>
+                            ${sectionName}
+                        </h2>
+                        <span class="tag">Kontrola</span>
+                    </div>
+                    <div class="card-body">
+                `;
 
                 items.forEach(item => {
+                    const buttonsHTML = item.allowNA ? `
+                        <button class="check-btn ok" onclick="setCheckResult('${item.id}', 'OK', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            OK
+                        </button>
+                        <button class="check-btn nok" onclick="setCheckResult('${item.id}', 'NOK', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            NOK
+                        </button>
+                        <button class="check-btn na" onclick="setCheckResult('${item.id}', 'N/A', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            N/A
+                        </button>
+                    ` : `
+                        <button class="check-btn ok" onclick="setCheckResult('${item.id}', 'OK', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            OK
+                        </button>
+                        <button class="check-btn nok" onclick="setCheckResult('${item.id}', 'NOK', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            NOK
+                        </button>
+                    `;
+
                     stepHTML += `
-                        <div class="check-item">
+                        <div class="check-item" data-check-id="${item.id}">
                             <h3>${item.title}</h3>
-                            ${item.description ? `<p>${item.description.replace(/\n/g, '<br>')}</p>` : ''}
-                            <div class="check-buttons">
-                                <button class="check-btn ok" onclick="setCheckResult('${item.id}', 'OK', this)">✓ OK</button>
-                                <button class="check-btn nok" onclick="setCheckResult('${item.id}', 'NOK', this)">✗ NOK</button>
+                            ${item.description ? `<p>${item.description}</p>` : ''}
+                            <div class="check-buttons" style="grid-template-columns: ${item.allowNA ? '1fr 1fr 1fr' : '1fr 1fr'};">
+                                ${buttonsHTML}
                             </div>
                             ${item.allowPhoto ? `
                                 <div class="photo-upload" id="photo-${item.id}" style="display: none;">
                                     <div class="photo-upload-buttons">
                                         <input type="file" id="file-camera-${item.id}" accept="image/*" capture="environment" onchange="handlePhotoUpload('${item.id}', 'camera')" style="display: none;">
                                         <button class="photo-upload-btn" onclick="document.getElementById('file-camera-${item.id}').click()">
-                                            📷 Zrób zdjęcie
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                                                <circle cx="12" cy="13" r="4"/>
+                                            </svg>
+                                            Zrób zdjęcie
                                         </button>
                                         <input type="file" id="file-gallery-${item.id}" accept="image/*" multiple onchange="handlePhotoUpload('${item.id}', 'gallery')" style="display: none;">
                                         <button class="photo-upload-btn" onclick="document.getElementById('file-gallery-${item.id}').click()">
-                                            🖼️ Wybierz z plików
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                <polyline points="21 15 16 10 5 21"/>
+                                            </svg>
+                                            Wybierz z plików
                                         </button>
                                     </div>
                                     <div class="photo-preview" id="preview-${item.id}"></div>
@@ -936,9 +1331,20 @@
                 });
 
                 stepHTML += `
-                    <div class="btn-group">
-                        <button class="btn btn-secondary" onclick="prevStep()">Wstecz</button>
-                        <button class="btn btn-primary" onclick="nextCheckStep()">Dalej</button>
+                        <div class="btn-group">
+                            <button class="btn btn-secondary" onclick="prevStep()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                                Wstecz
+                            </button>
+                            <button class="btn btn-primary" onclick="nextCheckStep()">
+                                Dalej
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 `;
 
@@ -947,16 +1353,143 @@
                 stepCounter++;
             }
 
-            // Dodaj krok podsumowania
+            // Krok dodatkowych zdjęć
+            const extraPhotosStep = document.createElement('div');
+            extraPhotosStep.className = 'step';
+            extraPhotosStep.id = 'step' + stepCounter;
+            extraPhotosStep.innerHTML = `
+                <div class="card-header">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        Dodatkowe zdjęcia
+                    </h2>
+                    <span class="tag">Opcjonalne</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Czy chcesz wysłać dodatkowe zdjęcia?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="extraPhotos" id="extraPhotosYes" value="yes">
+                                <label for="extraPhotosYes">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span>Tak</span>
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="extraPhotos" id="extraPhotosNo" value="no">
+                                <label for="extraPhotosNo">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    <span>Nie</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-upload" id="extraPhotosContainer" style="display: none;">
+                        <div class="photo-upload-buttons">
+                            <input type="file" id="file-camera-extra" accept="image/*" capture="environment" onchange="handleExtraPhotoUpload('camera')" style="display: none;">
+                            <button class="photo-upload-btn" onclick="document.getElementById('file-camera-extra').click()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                                    <circle cx="12" cy="13" r="4"/>
+                                </svg>
+                                Zrób zdjęcie
+                            </button>
+                            <input type="file" id="file-gallery-extra" accept="image/*" multiple onchange="handleExtraPhotoUpload('gallery')" style="display: none;">
+                            <button class="photo-upload-btn" onclick="document.getElementById('file-gallery-extra').click()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                Wybierz z plików
+                            </button>
+                        </div>
+                        <div class="photo-preview" id="preview-extra"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevStep()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            Wstecz
+                        </button>
+                        <button class="btn btn-primary" onclick="goToSummary()">
+                            Dalej
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            dynamicSteps.appendChild(extraPhotosStep);
+            stepCounter++;
+
+            setTimeout(() => {
+                const extraPhotosYes = document.getElementById('extraPhotosYes');
+                const extraPhotosNo = document.getElementById('extraPhotosNo');
+                
+                if (extraPhotosYes) {
+                    extraPhotosYes.addEventListener('change', function() {
+                        if (this.checked) {
+                            document.getElementById('extraPhotosContainer').style.display = 'block';
+                        }
+                    });
+                }
+                
+                if (extraPhotosNo) {
+                    extraPhotosNo.addEventListener('change', function() {
+                        if (this.checked) {
+                            document.getElementById('extraPhotosContainer').style.display = 'none';
+                        }
+                    });
+                }
+            }, 100);
+
+            // Podsumowanie
             const summaryStep = document.createElement('div');
             summaryStep.className = 'step';
             summaryStep.id = 'step' + stepCounter;
             summaryStep.innerHTML = `
-                <h2 style="margin-bottom: 20px; color: #333;">Podsumowanie kontroli</h2>
-                <div class="summary" id="summaryContent"></div>
-                <div class="btn-group">
-                    <button class="btn btn-secondary" onclick="prevStep()">Wstecz</button>
-                    <button class="btn btn-primary" onclick="finalizeShipment()">Zatwierdź wysyłkę</button>
+                <div class="card-header">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Podsumowanie kontroli
+                    </h2>
+                    <span class="tag">Finalizacja</span>
+                </div>
+                <div class="card-body">
+                    <div class="summary" id="summaryContent"></div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="prevStep()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            Wstecz
+                        </button>
+                        <button class="btn btn-primary" onclick="finalizeShipment()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Zatwierdź wysyłkę
+                        </button>
+                    </div>
                 </div>
             `;
             dynamicSteps.appendChild(summaryStep);
@@ -982,6 +1515,11 @@
             const photoUpload = document.getElementById('photo-' + itemId);
             if (photoUpload) {
                 photoUpload.style.display = result === 'NOK' ? 'block' : 'none';
+            }
+
+            const checkItem = document.querySelector(`[data-check-id="${itemId}"]`);
+            if (checkItem) {
+                checkItem.classList.remove('incomplete');
             }
         }
 
@@ -1025,18 +1563,73 @@
                 reader.readAsDataURL(file);
             });
 
-            // Reset input
+            fileInput.value = '';
+        }
+
+        function handleExtraPhotoUpload(source) {
+            const fileInput = source === 'camera' 
+                ? document.getElementById('file-camera-extra')
+                : document.getElementById('file-gallery-extra');
+            const preview = document.getElementById('preview-extra');
+            
+            if (!checkResults['extraPhotos']) {
+                checkResults['extraPhotos'] = { result: 'EXTRA', photos: [] };
+            }
+
+            Array.from(fileInput.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoData = e.target.result;
+                    checkResults['extraPhotos'].photos.push(photoData);
+                    
+                    const photoItem = document.createElement('div');
+                    photoItem.className = 'photo-item';
+                    
+                    const img = document.createElement('img');
+                    img.src = photoData;
+                    
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'photo-remove';
+                    removeBtn.innerHTML = '×';
+                    removeBtn.onclick = function() {
+                        const index = checkResults['extraPhotos'].photos.indexOf(photoData);
+                        if (index > -1) {
+                            checkResults['extraPhotos'].photos.splice(index, 1);
+                        }
+                        photoItem.remove();
+                    };
+                    
+                    photoItem.appendChild(img);
+                    photoItem.appendChild(removeBtn);
+                    preview.appendChild(photoItem);
+                };
+                reader.readAsDataURL(file);
+            });
+
             fileInput.value = '';
         }
 
         function nextCheckStep() {
+            if (!validateCurrentStep()) {
+                return;
+            }
+
             document.getElementById('step' + currentStep).classList.remove('active');
             currentStep++;
-            
-            if (currentStep === totalSteps) {
-                generateSummary();
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+        }
+
+        function goToSummary() {
+            const selected = document.querySelector('input[name="extraPhotos"]:checked');
+            if (!selected) {
+                showAlert('Proszę wybrać opcję');
+                return;
             }
-            
+
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep++;
+            generateSummary();
             document.getElementById('step' + currentStep).classList.add('active');
             updateProgress();
         }
@@ -1048,11 +1641,15 @@
             const checks = shipmentType === 'package' ? packageChecks : palletChecks;
             
             for (const [sectionName, items] of Object.entries(checks)) {
-                summaryHTML += `<div style="margin-top: 20px;"><strong>${sectionName}</strong></div>`;
+                summaryHTML += `<div style="margin-top: 20px; margin-bottom:12px; color: var(--muted); font-size:13px;"><strong>${sectionName}</strong></div>`;
                 items.forEach(item => {
                     const result = checkResults[item.id];
                     const status = result ? result.result : 'BRAK';
-                    const statusClass = status === 'OK' ? 'status-ok' : 'status-nok';
+                    let statusClass = 'status-missing';
+                    if (status === 'OK') statusClass = 'status-ok';
+                    else if (status === 'NOK') statusClass = 'status-nok';
+                    else if (status === 'N/A') statusClass = 'status-na';
+                    
                     const photoCount = result && result.photos ? result.photos.length : 0;
                     const photoInfo = photoCount > 0 ? ` (${photoCount} zdjęć)` : '';
                     
@@ -1065,11 +1662,23 @@
                 });
             }
 
+            const extraPhotos = checkResults['extraPhotos'];
+            if (extraPhotos && extraPhotos.photos && extraPhotos.photos.length > 0) {
+                summaryHTML += `
+                    <div style="margin-top: 20px; margin-bottom:12px; color: var(--muted); font-size:13px;"><strong>Dodatkowe zdjęcia</strong></div>
+                    <div class="summary-item">
+                        <span>Zdjęcia dodatkowe</span>
+                        <span class="status-badge status-ok">${extraPhotos.photos.length} zdjęć</span>
+                    </div>
+                `;
+            }
+
             summaryContent.innerHTML = summaryHTML;
         }
 
         async function generateExcelWithImages() {
             const orderNumber = document.getElementById('orderNumber').value;
+            const controllerName = document.getElementById('controllerName').value;
             const currentDate = new Date();
             const dateStr = currentDate.toLocaleDateString('pl-PL');
             const timeStr = currentDate.toLocaleTimeString('pl-PL');
@@ -1079,7 +1688,6 @@
             const hasNOK = Object.values(checkResults).some(r => r.result === 'NOK');
             const finalStatus = hasNOK ? 'NIEZATWIERDZONA' : 'ZATWIERDZONA';
 
-            // Zbierz wszystkie zdjęcia
             const allPhotos = [];
             for (const result of Object.values(checkResults)) {
                 if (result.photos && result.photos.length > 0) {
@@ -1087,12 +1695,9 @@
                 }
             }
 
-            // Kompresuj zdjęcia
             document.getElementById('loadingProgress').textContent = `Kompresowanie ${allPhotos.length} zdjęć...`;
             const compressedPhotos = await adaptiveCompress(allPhotos, 12);
             
-            // Mapowanie oryginalnych zdjęć na skompresowane
-            const photoMap = new Map();
             let photoIndex = 0;
             for (const result of Object.values(checkResults)) {
                 if (result.photos && result.photos.length > 0) {
@@ -1106,11 +1711,9 @@
 
             document.getElementById('loadingProgress').textContent = 'Tworzenie pliku Excel...';
 
-            // Utwórz workbook
             const workbook = new ExcelJS.Workbook();
             const worksheet = workbook.addWorksheet('Kontrola');
 
-            // Ustaw szerokości kolumn
             worksheet.columns = [
                 { width: 30 },
                 { width: 50 },
@@ -1118,19 +1721,18 @@
                 { width: 15 }
             ];
 
-            // Nagłówek
             worksheet.addRow(['RAPORT KONTROLI WYSYŁKI']).font = { bold: true, size: 16 };
             worksheet.addRow([]);
             worksheet.addRow(['Data kontroli:', dateStr]);
             worksheet.addRow(['Godzina:', timeStr]);
             worksheet.addRow(['Numer zamówienia:', orderNumber]);
+            worksheet.addRow(['Osoba kontrolująca:', controllerName]);
             worksheet.addRow(['Typ przesyłki:', shipmentTypeText]);
             worksheet.addRow(['Status końcowy:', finalStatus]).font = { bold: true };
             worksheet.addRow([]);
             worksheet.addRow(['SZCZEGÓŁY KONTROLI']).font = { bold: true, size: 14 };
             worksheet.addRow([]);
             
-            // Nagłówki kolumn
             const headerRow = worksheet.addRow(['Sekcja', 'Pozycja kontrolna', 'Status', 'Liczba zdjęć']);
             headerRow.font = { bold: true };
             headerRow.fill = {
@@ -1141,7 +1743,6 @@
 
             let currentRow = worksheet.lastRow.number + 1;
 
-            // Dane kontroli ze zdjęciami
             for (const [sectionName, items] of Object.entries(checks)) {
                 for (let i = 0; i < items.length; i++) {
                     const item = items[i];
@@ -1156,7 +1757,6 @@
                         photoCount
                     ]);
 
-                    // Koloruj status
                     const statusCell = dataRow.getCell(3);
                     if (status === 'OK') {
                         statusCell.fill = {
@@ -1172,11 +1772,17 @@
                             fgColor: { argb: 'FFFEE2E2' }
                         };
                         statusCell.font = { color: { argb: 'FF991B1B' }, bold: true };
+                    } else if (status === 'N/A') {
+                        statusCell.fill = {
+                            type: 'pattern',
+                            pattern: 'solid',
+                            fgColor: { argb: 'FFF3F4F6' }
+                        };
+                        statusCell.font = { color: { argb: 'FF6B7280' }, bold: true };
                     }
 
-                    // Dodaj zdjęcia jeśli istnieją
                     if (result && result.compressedPhotos && result.compressedPhotos.length > 0) {
-                        worksheet.addRow([]); // Pusta linia przed zdjęciami
+                        worksheet.addRow([]);
                         currentRow = worksheet.lastRow.number;
                         
                         const photoRow = worksheet.addRow(['', 'Zdjęcia dokumentacyjne:']);
@@ -1186,14 +1792,12 @@
                         for (let photoIndex = 0; photoIndex < result.compressedPhotos.length; photoIndex++) {
                             const photoData = result.compressedPhotos[photoIndex];
                             
-                            // Konwertuj base64 do bufora
                             const base64Data = photoData.split(',')[1];
                             const imageId = workbook.addImage({
                                 base64: base64Data,
                                 extension: 'jpeg',
                             });
 
-                            // Dodaj zdjęcie do arkusza
                             const rowHeight = 120;
                             worksheet.getRow(currentRow + photoIndex).height = rowHeight * 0.75;
                             
@@ -1203,7 +1807,6 @@
                             });
                         }
                         
-                        // Dodaj puste wiersze dla zdjęć
                         for (let j = 0; j < result.compressedPhotos.length; j++) {
                             worksheet.addRow([]);
                         }
@@ -1214,24 +1817,54 @@
                 }
             }
 
-            // Podsumowanie
+            const extraPhotos = checkResults['extraPhotos'];
+            if (extraPhotos && extraPhotos.compressedPhotos && extraPhotos.compressedPhotos.length > 0) {
+                worksheet.addRow([]);
+                worksheet.addRow(['DODATKOWE ZDJĘCIA']).font = { bold: true, size: 14 };
+                worksheet.addRow([]);
+                currentRow = worksheet.lastRow.number;
+
+                for (let photoIndex = 0; photoIndex < extraPhotos.compressedPhotos.length; photoIndex++) {
+                    const photoData = extraPhotos.compressedPhotos[photoIndex];
+                    
+                    const base64Data = photoData.split(',')[1];
+                    const imageId = workbook.addImage({
+                        base64: base64Data,
+                        extension: 'jpeg',
+                    });
+
+                    const rowHeight = 120;
+                    worksheet.getRow(currentRow + photoIndex).height = rowHeight * 0.75;
+                    
+                    worksheet.addImage(imageId, {
+                        tl: { col: 1, row: currentRow - 1 + photoIndex },
+                        ext: { width: 160, height: 120 }
+                    });
+                }
+
+                for (let j = 0; j < extraPhotos.compressedPhotos.length; j++) {
+                    worksheet.addRow([]);
+                }
+            }
+
             worksheet.addRow([]);
             const summaryHeader = worksheet.addRow(['PODSUMOWANIE']);
             summaryHeader.font = { bold: true, size: 14 };
             
-            const totalChecks = Object.keys(checkResults).length;
+            const totalChecks = Object.keys(checkResults).filter(k => k !== 'extraPhotos').length;
             const okCount = Object.values(checkResults).filter(r => r.result === 'OK').length;
             const nokCount = Object.values(checkResults).filter(r => r.result === 'NOK').length;
+            const naCount = Object.values(checkResults).filter(r => r.result === 'N/A').length;
             const totalPhotos = Object.values(checkResults).reduce((sum, r) => sum + (r.photos ? r.photos.length : 0), 0);
             
             worksheet.addRow(['Łączna liczba kontroli:', totalChecks]);
             worksheet.addRow(['Pozycji OK:', okCount]);
             worksheet.addRow(['Pozycji NOK:', nokCount]);
+            worksheet.addRow(['Pozycji N/A:', naCount]);
             worksheet.addRow(['Łączna liczba zdjęć:', totalPhotos]);
 
             document.getElementById('loadingProgress').textContent = 'Zapisywanie pliku...';
 
-            // Zapisz plik
             const buffer = await workbook.xlsx.writeBuffer();
             const fileSizeMB = buffer.byteLength / (1024 * 1024);
             console.log(`Rozmiar pliku Excel: ${fileSizeMB.toFixed(2)} MB`);
@@ -1246,19 +1879,16 @@
         }
 
         function resetForm() {
-            // Resetuj wartości
             document.getElementById('orderNumber').value = '';
+            document.getElementById('controllerName').value = '';
             const radioButtons = document.querySelectorAll('input[name="shipmentType"]');
             radioButtons.forEach(radio => radio.checked = false);
             
-            // Wyczyść wyniki
             checkResults = {};
             shipmentType = '';
             
-            // Wyczyść dynamiczne kroki
             document.getElementById('dynamicSteps').innerHTML = '';
             
-            // Powrót do kroku 1
             const allSteps = document.querySelectorAll('.step');
             allSteps.forEach(step => step.classList.remove('active'));
             
@@ -1269,15 +1899,12 @@
         }
 
         async function finalizeShipment() {
-            // Pokaż loading
             document.getElementById('loadingOverlay').classList.add('active');
             document.getElementById('loadingProgress').textContent = 'Przygotowywanie...';
             
             try {
-                // Generuj Excel z zdjęciami
                 await generateExcelWithImages();
                 
-                // Poczekaj chwilę na pobranie pliku
                 setTimeout(() => {
                     document.getElementById('loadingOverlay').classList.remove('active');
                     resetForm();
